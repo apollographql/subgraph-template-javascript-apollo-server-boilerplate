@@ -5,14 +5,16 @@ const gql = require("graphql-tag");
 const resolvers = require("../resolvers");
 
 const server = new ApolloServer({
-  schema: buildSubgraphSchema({
-    typeDefs: gql(
-      readFileSync("schema.graphql", {
-        encoding: "utf-8",
-      })
-    ),
-    resolvers,
-  }),
+  schema: buildSubgraphSchema([
+    {
+      typeDefs: gql(
+        readFileSync("schema.graphql", {
+          encoding: "utf-8",
+        })
+      ),
+      resolvers,
+    },
+  ]),
 });
 
 describe("Repository Template Functionality", () => {
